@@ -17,7 +17,7 @@ Plain HTML and CSS, plus one small script for the home page's scroll scenes. No 
 
 | Apple requirement | Source | Covered by |
 | --- | --- | --- |
-| Organization website is "publicly available and functional", its domain is "associated with your organization", and it is not a social page, registrar page or a site with "minimal content" | [Program enrollment help](https://developer.apple.com/help/account/membership/program-enrollment/) | Home page names MC Venture Group LLC, its work, its promises to players and its contact details |
+| Organization website is "publicly available and functional", its domain is "associated with your organization", and it is not a social page, registrar page or a site with "minimal content" | [Program enrollment help](https://developer.apple.com/help/account/membership/program-enrollment/) | Home page names MC Venture Group LLC, its work, its games and its contact details |
 | Work email on the organization's domain | Same page | ben@themcventuregroup.com (Zoho mail on this domain) |
 | Support URL that leads to "actual contact information" and "an easy way to contact you" | [App information reference](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information), [Guideline 1.5](https://developer.apple.com/app-store/review/guidelines/#developer-information) | Support page |
 | Privacy policy that says what data is collected, how, and every use; that third parties give equal protection; retention and deletion; how to revoke consent and request deletion | [Guideline 5.1.1(i)](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage) | Privacy Policy, sections 3 to 9 |
@@ -40,7 +40,7 @@ Add these records in Cloudflare (**DNS > Records**), each with the proxy turned 
 | AAAA | `@` | 2606:50c0:8001::153 |
 | AAAA | `@` | 2606:50c0:8002::153 |
 | AAAA | `@` | 2606:50c0:8003::153 |
-| CNAME | `www` | gh0stmahn-ai.github.io |
+| CNAME | `www` | mc-venture-group.github.io |
 
 Then in the repo's **Settings > Pages**, wait for the DNS check to pass and tick **Enforce HTTPS**. To guard the domain against takeover, also verify it under your GitHub account's **Settings > Pages > Add a domain** (it gives one TXT record to add in Cloudflare).
 
