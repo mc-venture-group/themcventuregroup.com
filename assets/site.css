@@ -242,7 +242,7 @@ p { margin: 0 0 1em; }
   box-shadow: var(--shadow);
   margin: 28px 0 12px;
 }
-.contact-card .big { font-size: clamp(20px, 3vw, 26px); font-weight: 700; word-break: break-word; }
+.contact-card .big { font-size: clamp(14px, 4.4vw, 26px); font-weight: 700; word-break: break-word; }
 .contact-card p:last-child { margin-bottom: 0; }
 
 details.faq {
