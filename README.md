@@ -2,7 +2,7 @@
 
 The public website of **MC Venture Group LLC**, built to meet Apple's requirements for an Apple Developer Program organization account and for App Store listings.
 
-Plain HTML and CSS: no build step, no scripts, no external fonts. GitHub Pages serves it straight from the `main` branch.
+Plain HTML and CSS, plus one small script for the home page's scroll scenes. No build step, no libraries, and nothing loaded from other sites: the font, videos and script are all in this repo. GitHub Pages serves it straight from the `main` branch.
 
 ## Pages
 
@@ -46,13 +46,25 @@ Then in the repo's **Settings > Pages**, wait for the DNS check to pass and tick
 
 Make sure no Cloudflare Access policy covers this domain: Apple's reviewers must reach the site without signing in.
 
+## The home page
+
+The home page is one day, told by scrolling. Phones gather into one, that phone swipes through the games from sunrise to night while the sky changes with them, then it shows the app in use. Then five words (Swipe, Pull, Hold, Draw, Slice) each act out the move of one game, and the sun comes up again for the About section.
+
+- `assets/home.js` runs it. The timetable (how long each part lasts) and the sky for each part (colors, sun, hills, time on the phone's clock) are lists near the top.
+- `assets/home.css` starts with a plain stacked page. That is what visitors get without JavaScript or with Reduce Motion on. The rules that begin with `.scenic` are the pinned version.
+- `assets/video/` holds a silent clip and a still (`.jpg`, shown while the clip loads) for every game and every app step.
+- The `move-*.mp4` clips in the Swipe, Pull, Hold, Draw and Slice section are larger (900 x 1956, 6 seconds), because the phone is bigger there.
+- The font is Anybody (SIL Open Font License, `assets/fonts/anybody-LICENSE.txt`). Its width can change, which is how each half of a game's name stretches to fill its side.
+
+**To add or swap a game:** copy an `<li class="game">` in `index.html`, put `<slug>.mp4` (600 x 1304, H.264, no sound, under 3 MB) and `<slug>.jpg` in `assets/video/`, and add its sky to `SKIES` in `home.js`, in the order of the day. `FAN` in the same file picks which games stand in the opening scene. The clip must be real gameplay with no app name and no test buttons on screen.
+
 ## Editing
 
-Each page is one HTML file (`index.html`, `support/index.html`, `privacy/index.html`, `terms/index.html`) sharing `assets/site.css`. Edit, commit, push to `main`, and GitHub Pages publishes within a minute or two. When you change the Privacy Policy or Terms, update the "Effective and last updated" date at the top of that page and the dates in `sitemap.xml`.
+Each page is one HTML file (`index.html`, `support/index.html`, `privacy/index.html`, `terms/index.html`) sharing `assets/site.css`. The home page adds `assets/home.css` and `assets/home.js`. Edit, commit, push to `main`, and GitHub Pages publishes within a minute or two. When you change the Privacy Policy or Terms, update the "Effective and last updated" date at the top of that page and the dates in `sitemap.xml`.
 
 ## Before the first app goes to review
 
-- [ ] Add the app to the home page once its name is final (the site does not name it yet on purpose).
+- [ ] Add the app's name to the home page once it is final (the site shows the games but does not name the app yet, on purpose).
 - [ ] Check the Privacy Policy against what the shipping app really does. It is written for the planned features (optional Apple or Google sign-in, cloud saves, in-app purchases, AdMob ads behind the tracking prompt, analytics, crash reports, age range check). Remove anything the app does not do and add anything it does.
 - [ ] Make the App Store Connect **App Privacy** answers match the policy.
 - [ ] Make sure the app has: a link to the Privacy Policy, **Restore Purchases**, **Delete account** (if accounts exist), personalized ads off for players known to be children, and a consent prompt for ads in the EEA, UK and Switzerland. The policy promises these.

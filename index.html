@@ -11,11 +11,18 @@
   <meta property="og:title" content="MC Venture Group LLC | Short, fair games for your phone">
   <meta property="og:description" content="An independent mobile games studio making short, fair games for iPhone.">
   <meta property="og:url" content="https://themcventuregroup.com/">
-  <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#13161d" media="(prefers-color-scheme: dark)">
+  <meta property="og:image" content="https://themcventuregroup.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Phones showing games from MC Venture Group, rising over a hill at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#8e3320">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/home.css">
+  <script src="/assets/home.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,23 +30,24 @@
     "name": "MC Venture Group LLC",
     "url": "https://themcventuregroup.com/",
     "logo": "https://themcventuregroup.com/assets/apple-touch-icon.png",
-    "email": "ben@themcventuregroup.com",
+    "email": "team@themcventuregroup.com",
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer support",
-      "email": "ben@themcventuregroup.com",
+      "email": "team@themcventuregroup.com",
       "url": "https://themcventuregroup.com/support/"
     }
   }
   </script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
+  <canvas id="sky" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="MC Venture Group, home">
-        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <img src="/assets/app-logo.svg" alt="" width="34" height="34">
         <span>MC Venture Group</span>
       </a>
       <nav class="site-nav" aria-label="Main">
@@ -52,101 +60,178 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <span class="eyebrow">Independent mobile games studio</span>
-          <h1>Short, fair games for your phone.</h1>
+    <section class="day" aria-labelledby="hero-title">
+      <div class="pin">
+        <div class="hero">
+          <p class="kicker">Independent mobile games studio</p>
+          <h1 id="hero-title">Short, fair games <span>for your phone.</span></h1>
           <p class="lede">We make quick games for people with full days who want a few good minutes of play: easy to pick up, fair when you lose, and just as easy to put down.</p>
           <div class="actions">
-            <a class="button primary" href="mailto:ben@themcventuregroup.com">Email us</a>
+            <a class="button primary" href="mailto:team@themcventuregroup.com">Email us</a>
             <a class="button secondary" href="/support/">Get support</a>
           </div>
         </div>
-        <svg class="hero-art" viewBox="0 0 320 380" role="img" aria-label="A phone showing simple, colorful game shapes">
-          <circle class="blob" cx="160" cy="196" r="152"/>
-          <circle class="dot-a" cx="34" cy="120" r="7"/>
-          <circle class="dot-b" cx="292" cy="250" r="9"/>
-          <circle class="dot-c" cx="276" cy="86" r="6"/>
-          <rect class="phone" x="84" y="26" width="152" height="318" rx="30"/>
-          <rect class="screen" x="95" y="38" width="130" height="294" rx="21"/>
-          <rect class="notch" x="138" y="46" width="44" height="12" rx="6"/>
-          <circle class="sun" cx="188" cy="104" r="22"/>
-          <path class="arc" d="M118 250 Q150 118 200 196" stroke-dasharray="2 10"/>
-          <circle class="ball" cx="118" cy="250" r="11"/>
-          <path class="star" d="M200 182 l4.7 9.6 10.6 1.5 -7.7 7.5 1.8 10.5 -9.4 -5 -9.4 5 1.8 -10.5 -7.7 -7.5 10.6 -1.5z"/>
-          <rect class="tile-a" x="107" y="280" width="32" height="32" rx="8"/>
-          <rect class="tile-b" x="144" y="280" width="32" height="32" rx="8"/>
-          <rect class="tile-c" x="181" y="280" width="32" height="32" rx="8"/>
-        </svg>
-      </div>
-    </section>
 
-    <section class="band tinted" aria-labelledby="now-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">What we are working on</span>
-          <h2 id="now-title">Our first app</h2>
+        <div class="rig" aria-hidden="true">
+          <div class="phone"><i class="key a"></i><i class="key b"></i><i class="key c"></i><i class="key d"></i></div>
+          <div class="feed"></div>
+          <div class="status"><b class="time">6:50</b><i class="island"></i><svg viewBox="0 0 64 14" width="64" height="14"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z"/><path d="M31 2.2c2.7 0 5.1 1 6.9 2.8l-1.6 1.7a7.6 7.6 0 0 0-10.6 0l-1.6-1.7A9.8 9.8 0 0 1 31 2.2zm0 4c1.6 0 3 .6 4.1 1.7l-1.7 1.7a3.4 3.4 0 0 0-4.8 0l-1.7-1.7A5.8 5.8 0 0 1 31 6.2zm0 4 1.5 1.4L31 13.2l-1.5-1.6z"/><rect x="43.5" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="3" width="14" height="8" rx="1.7"/><path d="M62 5v4c.9-.3 1.3-1.1 1.3-2S62.9 5.3 62 5z" opacity=".6"/></svg></div>
         </div>
-        <div class="status-card">
-          <span class="status-pill">In development</span>
-          <div>
+
+        <div class="soon">
+          <div class="soon-head">
+            <p class="kicker">What we are working on</p>
+            <h2>Our first app</h2>
+            <span class="pill">In development</span>
+          </div>
+          <div class="soon-text">
             <p><strong>A collection of short games in one app, for iPhone first, with Android to follow.</strong></p>
-            <p>Each game takes a minute or two to play and is designed to be understood in a second. We will share the name and more details closer to launch. For news or press questions, email <a href="mailto:ben@themcventuregroup.com">ben@themcventuregroup.com</a>.</p>
+            <p>Each game takes a minute or two to play and is designed to be understood in a second. We will share the name and more details closer to launch. For news or press questions, email <a href="mailto:team@themcventuregroup.com">team@themcventuregroup.com</a>.</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="band" aria-labelledby="promise-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">How we make games</span>
-          <h2 id="promise-title">Our promises to players</h2>
-          <p>These are the rules every one of our games follows. They are written into how we design, not added at the end.</p>
+        <ol class="games" aria-label="Some of the games">
+          <li class="game" data-key="snow-stampede">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/snow-stampede.jpg" width="600" height="1304" aria-label="Gameplay from Snow Stampede"><source src="/assets/video/snow-stampede.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Snow Stampede"><span class="l" aria-hidden="true">Snow</span><span class="r" aria-hidden="true">Stampede</span></h3>
+            <p class="what"><strong>Snow Stampede.</strong> You are the avalanche. Pull the snow down a mountain at sunrise with one thumb, and swallow trees, rocks and cabins to grow.</p>
+          </li>
+          <li class="game" data-key="sorting-office">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/sorting-office.jpg" width="600" height="1304" aria-label="Gameplay from Sorting Office"><source src="/assets/video/sorting-office.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Sorting Office"><span class="l" aria-hidden="true">Sorting</span><span class="r" aria-hidden="true">Office</span></h3>
+            <p class="what"><strong>Sorting Office.</strong> Swipe every parcel to the chute with its symbol. The belt keeps speeding up, and sometimes two chutes swap.</p>
+          </li>
+          <li class="game" data-key="hold-my-wave">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/hold-my-wave.jpg" width="600" height="1304" aria-label="Gameplay from Hold My Wave"><source src="/assets/video/hold-my-wave.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Hold My Wave"><span class="l" aria-hidden="true">Hold My</span><span class="r" aria-hidden="true">Wave</span></h3>
+            <p class="what"><strong>Hold My Wave.</strong> Hold one end of the sea in each thumb. Carry a surfer over rocks and through caves, and flick them into the sky.</p>
+          </li>
+          <li class="game" data-key="doodle-choo">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/doodle-choo.jpg" width="600" height="1304" aria-label="Gameplay from Doodle Choo"><source src="/assets/video/doodle-choo.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Doodle Choo"><span class="l" aria-hidden="true">Doodle</span><span class="r" aria-hidden="true">Choo</span></h3>
+            <p class="what"><strong>Doodle Choo.</strong> A toy train that cannot stop, and you draw the track just ahead of it. Bridge the canyon, cross the lake and pick up carriages on the way.</p>
+          </li>
+          <li class="game" data-key="flat-over-crest">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/flat-over-crest.jpg" width="600" height="1304" aria-label="Gameplay from Flat Over Crest"><source src="/assets/video/flat-over-crest.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Flat Over Crest"><span class="l" aria-hidden="true">Flat Over</span><span class="r" aria-hidden="true">Crest</span></h3>
+            <p class="what"><strong>Flat Over Crest.</strong> A rally car from the driver&rsquo;s seat, with one thumb. Catch the slide, fly over the crest, and beat the clock.</p>
+          </li>
+          <li class="game" data-key="ball-kid">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/ball-kid.jpg" width="600" height="1304" aria-label="Gameplay from Ball Kid"><source src="/assets/video/ball-kid.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Ball Kid"><span class="l" aria-hidden="true">Ball</span><span class="r" aria-hidden="true">Kid</span></h3>
+            <p class="what"><strong>Ball Kid.</strong> Before every serve the basket wants its balls back. Fetch them, race home, and dive in if you have to.</p>
+          </li>
+          <li class="game" data-key="coast-home">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/coast-home.jpg" width="600" height="1304" aria-label="Gameplay from Coast Home"><source src="/assets/video/coast-home.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Coast Home"><span class="l" aria-hidden="true">Coast</span><span class="r" aria-hidden="true">Home</span></h3>
+            <p class="what"><strong>Coast Home.</strong> Weave through coastal traffic at last light. Hold to drive, slide to steer, and pass as closely as you dare.</p>
+          </li>
+          <li class="game" data-key="slice-the-silk">
+            <figure class="screen">
+              <video muted loop playsinline controls preload="none" poster="/assets/video/slice-the-silk.jpg" width="600" height="1304" aria-label="Gameplay from Slice the Silk"><source src="/assets/video/slice-the-silk.mp4" type="video/mp4"></video>
+            </figure>
+            <h3 class="name" aria-label="Slice the Silk"><span class="l" aria-hidden="true">Slice the</span><span class="r" aria-hidden="true">Silk</span></h3>
+            <p class="what"><strong>Slice the Silk.</strong> Slice a toy soldier&rsquo;s parachute, let the night air carry him, and land him on the bullseye, on his feet.</p>
+          </li>
+        </ol>
+
+        <div class="app">
+          <h2>A few good minutes, whenever you have them.</h2>
+          <ol class="steps">
+            <li class="step" data-key="app-swipe">
+              <figure class="screen">
+                <video muted loop playsinline controls preload="none" poster="/assets/video/app-swipe.jpg" width="600" height="1304" aria-label="The app in use: swipe to the next game"><source src="/assets/video/app-swipe.mp4" type="video/mp4"></video>
+              </figure>
+              <h3>Swipe to the next game</h3>
+              <p>Every game fills the screen. Swipe up along the edge and the next one takes its place.</p>
+            </li>
+            <li class="step" data-key="app-round-end">
+              <figure class="screen">
+                <video muted loop playsinline controls preload="none" poster="/assets/video/app-round-end.jpg" width="600" height="1304" aria-label="The app in use: see how you did"><source src="/assets/video/app-round-end.mp4" type="video/mp4"></video>
+              </figure>
+              <h3>See how you did</h3>
+              <p>A round ends on one short screen with your score. Play again, swipe on, or stop there.</p>
+            </li>
+            <li class="step" data-key="app-library">
+              <figure class="screen">
+                <video muted loop playsinline controls preload="none" poster="/assets/video/app-library.jpg" width="600" height="1304" aria-label="The app in use: go back to a favorite"><source src="/assets/video/app-library.mp4" type="video/mp4"></video>
+              </figure>
+              <h3>Go back to a favorite</h3>
+              <p>Games you played, saved or liked wait in the library, one tap from playing.</p>
+            </li>
+          </ol>
         </div>
-        <ul class="grid">
-          <li class="card">
-            <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><circle class="i-fill" cx="20" cy="20" r="18"/><circle class="i-line" cx="20" cy="21" r="11"/><path class="i-line" d="M20 15v6l4 3M17 7h6"/></svg>
-            <h3>Short sessions</h3>
-            <p>A round takes a minute or two. Every session has a natural place to stop, and stopping is always one tap away.</p>
-          </li>
-          <li class="card">
-            <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><circle class="i-fill" cx="20" cy="20" r="18"/><path class="i-line" d="M8 20s4.5-8 12-8 12 8 12 8-4.5 8-12 8-12-8-12-8z"/><circle class="i-line" cx="20" cy="20" r="3.5"/></svg>
-            <h3>Fair when you lose</h3>
-            <p>When a round ends, you can see why. No hidden hazards and no surprises that you had no chance to react to.</p>
-          </li>
-          <li class="card">
-            <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><circle class="i-fill" cx="20" cy="20" r="18"/><path class="i-line" d="M10 11h10l11 11-9 9-11-11V11z"/><circle class="i-line" cx="15.5" cy="16" r="1.8"/></svg>
-            <h3>Honest prices</h3>
-            <p>Real prices, shown up front. Nothing you pay for is a random reward, and there are no energy timers to buy your way past.</p>
-          </li>
-          <li class="card">
-            <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><circle class="i-fill" cx="20" cy="20" r="18"/><path class="i-line" d="M20 9v22M12 31h16M9 14h22M9 14l-4 9h8zM31 14l-4 9h8z"/></svg>
-            <h3>The same game for everyone</h3>
-            <p>Difficulty never changes based on whether you have paid or might pay. Skill decides how far you get.</p>
-          </li>
-          <li class="card">
-            <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><circle class="i-fill" cx="20" cy="20" r="18"/><path class="i-line" d="M27 24.5A10 10 0 0 1 15.5 13a10 10 0 1 0 11.5 11.5z"/></svg>
-            <h3>Calm by design</h3>
-            <p>No guilt messages and no rounds that start on their own. Screen shake and flashes can be turned off, and every game plays well with the sound off.</p>
-          </li>
-          <li class="card">
-            <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><circle class="i-fill" cx="20" cy="20" r="18"/><path class="i-line" d="M20 8l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13v-7l10-4z"/><path class="i-line" d="M15.5 20l3 3 6-6"/></svg>
-            <h3>Privacy in plain language</h3>
-            <p>We collect only what a game needs to work, and our <a href="/privacy/">privacy policy</a> explains every part of it in plain words.</p>
-          </li>
-        </ul>
+
+        <svg class="ridge" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C200 40 420 10 640 70s390 130 800-10v260H0z"/></svg>
+        <button class="hold" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M8 4.5v15l11.5-7.5z"/></svg><span>Pause video</span></button>
       </div>
     </section>
 
-    <section class="band tinted" id="about" aria-labelledby="about-title">
+    <section class="moves" aria-labelledby="moves-title">
+      <div class="wrap moves-head">
+        <h2 id="moves-title">You already know how to play.</h2>
+        <p>Each game is built around one simple move, so it makes sense the moment you touch it.</p>
+      </div>
+      <ol class="deck">
+        <li class="move m-swipe">
+          <div class="panel">
+            <h3 class="verb" aria-label="Swipe"><span class="word" data-w="Swipe" aria-hidden="true">Swipe<i class="dot"></i></span></h3>
+            <p class="line"><strong>Sorting Office.</strong> Every parcel has a chute. Send it there before it rides off the end of the belt.</p>
+            <div class="shot"><video muted loop playsinline controls preload="none" poster="/assets/video/move-swipe.jpg" width="900" height="1956" aria-label="Gameplay from Sorting Office"><source src="/assets/video/move-swipe.mp4" type="video/mp4"></video></div>
+          </div>
+        </li>
+        <li class="move m-pull">
+          <div class="panel">
+            <h3 class="verb" aria-label="Pull"><span class="word" data-w="Pull" aria-hidden="true">Pull<i class="dot"></i></span></h3>
+            <p class="line"><strong>Snow Stampede.</strong> Your thumb leads the front of an avalanche. The rest of the mountain comes with it.</p>
+            <div class="shot"><video muted loop playsinline controls preload="none" poster="/assets/video/move-pull.jpg" width="900" height="1956" aria-label="Gameplay from Snow Stampede"><source src="/assets/video/move-pull.mp4" type="video/mp4"></video></div>
+          </div>
+        </li>
+        <li class="move m-hold">
+          <div class="panel">
+            <h3 class="verb" aria-label="Hold"><span class="word" data-w="Hold" aria-hidden="true">Hold<i class="dot"></i></span></h3>
+            <p class="line"><strong>Coast Home.</strong> Thumb down, and you drive. Slide it a little, and you slip past a truck.</p>
+            <div class="shot"><video muted loop playsinline controls preload="none" poster="/assets/video/move-hold.jpg" width="900" height="1956" aria-label="Gameplay from Coast Home"><source src="/assets/video/move-hold.mp4" type="video/mp4"></video></div>
+          </div>
+        </li>
+        <li class="move m-draw">
+          <div class="panel">
+            <h3 class="verb" aria-label="Draw"><span class="word" data-w="Draw" aria-hidden="true">Draw<i class="dot"></i></span></h3>
+            <p class="line"><strong>Doodle Choo.</strong> The train cannot stop, so the track has to be there before it is.</p>
+            <div class="shot"><video muted loop playsinline controls preload="none" poster="/assets/video/move-draw.jpg" width="900" height="1956" aria-label="Gameplay from Doodle Choo"><source src="/assets/video/move-draw.mp4" type="video/mp4"></video></div>
+          </div>
+        </li>
+        <li class="move m-slice">
+          <div class="panel">
+            <h3 class="verb" aria-label="Slice"><span class="word" data-w="Slice" aria-hidden="true">Slice<i class="dot"></i></span></h3>
+            <p class="line"><strong>Slice the Silk.</strong> One cut in the right place, and the wind does the rest.</p>
+            <div class="shot"><video muted loop playsinline controls preload="none" poster="/assets/video/move-slice.jpg" width="900" height="1956" aria-label="Gameplay from Slice the Silk"><source src="/assets/video/move-slice.mp4" type="video/mp4"></video></div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap two-col">
         <div>
-          <span class="eyebrow">About us</span>
           <h2 id="about-title">About MC Venture Group</h2>
           <p>MC Venture Group LLC is a small, independent game studio based in the United States. We design, build and publish games for mobile phones.</p>
           <p>We are owner-run, so the people who make the games are the same people who read your emails. If something in one of our games is confusing, unfair or hard to use, we want to hear about it.</p>
+          <p>How hard a game is never depends on whether you have paid. And this website uses no cookies, no analytics and no ad trackers.</p>
           <div class="actions">
             <a class="button primary" href="/support/">Contact and support</a>
           </div>
@@ -157,7 +242,7 @@
           <dt>Website</dt>
           <dd><a href="https://themcventuregroup.com/">themcventuregroup.com</a></dd>
           <dt>Email</dt>
-          <dd><a href="mailto:ben@themcventuregroup.com">ben@themcventuregroup.com</a></dd>
+          <dd><a href="mailto:team@themcventuregroup.com">team@themcventuregroup.com</a></dd>
           <dt>Based in</dt>
           <dd>United States</dd>
           <dt>What we do</dt>
@@ -174,7 +259,7 @@
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/terms/">Terms of Use</a>
-        <a href="mailto:ben@themcventuregroup.com">ben@themcventuregroup.com</a>
+        <a href="mailto:team@themcventuregroup.com">team@themcventuregroup.com</a>
       </nav>
     </div>
   </footer>
