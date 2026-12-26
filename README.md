@@ -13,6 +13,8 @@ Plain HTML and CSS, plus one small script for the home page's scroll scenes. No 
 | Privacy Policy | https://themcventuregroup.com/privacy/ | App Store Connect **Privacy Policy URL** (required), and the in-app privacy link |
 | Terms of Use | https://themcventuregroup.com/terms/ | Optional link in the app and store description |
 
+`app-ads.txt` tells advertisers that Google AdMob may sell our apps' ads. Google reads it at https://themcventuregroup.com/app-ads.txt, so keep it at the root. The line comes from AdMob, under Apps > app-ads.txt.
+
 ## What Apple asks for, and where this site covers it
 
 | Apple requirement | Source | Covered by |
